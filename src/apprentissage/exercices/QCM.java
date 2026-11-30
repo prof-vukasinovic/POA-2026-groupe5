@@ -28,4 +28,8 @@ public class QCM extends Exercice {
     public String getExplication() {
         return explication;
     }
+    
+    public boolean verifierReponse(int indiceReponse) {
+        return indiceReponse == indiceBonneReponse;
+    }
 }
