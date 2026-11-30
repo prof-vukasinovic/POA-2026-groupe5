@@ -1,0 +1,3 @@
+qcm-001;Quel type permet de stocker un entier ?;1;String|int|boolean;1;Le type int permet de stocker un nombre entier.
+qcm-002;Quel mot-clé permet de créer un objet ?;1;class|new|return;1;Le mot-clé new permet de créer un objet.
+qcm-003;Quelle valeur peut prendre un boolean ?;1;bonjour|42|true;2;Un boolean peut prendre les valeurs true ou false.
