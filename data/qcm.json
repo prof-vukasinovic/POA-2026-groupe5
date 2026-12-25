@@ -1,0 +1,90 @@
+{
+  "niveaux": [
+    { "id": 1, "titre": "Afficher du texte", "notion": "print" },
+    { "id": 2, "titre": "Les variables", "notion": "int / variables" },
+    { "id": 3, "titre": "Prendre des décisions", "notion": "conditions / boucles" }
+  ],
+  "qcm": [
+    {
+      "id": "qcm-004",
+      "niveau": 1,
+      "notion": "print",
+      "enonce": "Quelle instruction affiche un texte puis passe à la ligne ?",
+      "choix": ["System.out.print()", "System.out.println()", "System.in.read()"],
+      "bonneReponse": 1,
+      "explication": "println ajoute un retour à la ligne après le texte."
+    },
+    {
+      "id": "qcm-005",
+      "niveau": 1,
+      "notion": "print",
+      "enonce": "Qu'affiche System.out.print(\"A\"); System.out.print(\"B\"); ?",
+      "choix": ["AB", "A B", "A puis B sur deux lignes"],
+      "bonneReponse": 0,
+      "explication": "print n'ajoute ni espace ni retour à la ligne."
+    },
+    {
+      "id": "qcm-006",
+      "niveau": 1,
+      "notion": "print",
+      "enonce": "Qu'affiche System.out.println(\"2 + 3\"); ?",
+      "choix": ["5", "23", "2 + 3"],
+      "bonneReponse": 2,
+      "explication": "Entre guillemets, l'expression est un texte : elle n'est pas calculée."
+    },
+    {
+      "id": "qcm-001",
+      "niveau": 2,
+      "notion": "int / variables",
+      "enonce": "Quel type permet de stocker un entier ?",
+      "choix": ["String", "int", "boolean"],
+      "bonneReponse": 1,
+      "explication": "Le type int permet de stocker un nombre entier."
+    },
+    {
+      "id": "qcm-002",
+      "niveau": 2,
+      "notion": "int / variables",
+      "enonce": "Quel mot-clé permet de créer un objet ?",
+      "choix": ["class", "new", "return"],
+      "bonneReponse": 1,
+      "explication": "Le mot-clé new permet de créer un objet."
+    },
+    {
+      "id": "qcm-007",
+      "niveau": 2,
+      "notion": "int / variables",
+      "enonce": "Après int x = 5; x = x + 2; que vaut x ?",
+      "choix": ["5", "7", "52"],
+      "bonneReponse": 1,
+      "explication": "La nouvelle valeur de x est 5 + 2."
+    },
+    {
+      "id": "qcm-003",
+      "niveau": 3,
+      "notion": "conditions / boucles",
+      "enonce": "Quelle valeur peut prendre un boolean ?",
+      "choix": ["bonjour", "42", "true"],
+      "bonneReponse": 2,
+      "explication": "Un boolean peut prendre les valeurs true ou false."
+    },
+    {
+      "id": "qcm-008",
+      "niveau": 3,
+      "notion": "conditions / boucles",
+      "enonce": "Combien de tours fait for (int i = 0; i < 3; i++) ?",
+      "choix": ["2", "3", "4"],
+      "bonneReponse": 1,
+      "explication": "i prend les valeurs 0, 1 et 2."
+    },
+    {
+      "id": "qcm-009",
+      "niveau": 3,
+      "notion": "conditions / boucles",
+      "enonce": "Quand le bloc else d'un if est-il exécuté ?",
+      "choix": ["Quand la condition est fausse", "Quand la condition est vraie", "Dans tous les cas"],
+      "bonneReponse": 0,
+      "explication": "else est l'alternative au cas où la condition est fausse."
+    }
+  ]
+}
