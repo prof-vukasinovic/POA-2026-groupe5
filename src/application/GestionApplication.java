@@ -1,8 +1,5 @@
 package application;
 
-
-import java.util.List;
-
 import utilisateurs.ProfilUtilisateur;
 import utilisateurs.GestionProfils;
 
@@ -11,21 +8,33 @@ import scores.GestionScores;
 
 import sauvegarde.SauvegardeJSON;
 
-
 public class GestionApplication {
 
     private GestionProfils gestionProfils;
+
     private GestionScores gestionScores;
+
     private SauvegardeJSON sauvegarde;
-    
+
     private FenetrePrincipale fenetre;
-    
+
+    // MODIFICATION : constructeur normal de l'application
     public GestionApplication() {
 
+        this(new SauvegardeJSON());
+    }
+
+    // AJOUT : constructeur permettant de personnaliser la sauvegarde
+    // Utilisé notamment pour les tests avec un fichier JSON temporaire
+    public GestionApplication(SauvegardeJSON sauvegarde) {
+
         gestionProfils = new GestionProfils();
+
         gestionScores = new GestionScores();
-        sauvegarde = new SauvegardeJSON();
-        
+
+        // MODIFICATION : utiliser la sauvegarde reçue en paramètre
+        this.sauvegarde = sauvegarde;
+
         // Chargement des données existantes
         chargerDonnees();
     }
@@ -36,10 +45,12 @@ public class GestionApplication {
         SauvegardeJSON.Donnees donnees = sauvegarde.charger();
 
         for (ProfilUtilisateur profil : donnees.getProfils()) {
+
             gestionProfils.ajouterProfil(profil);
         }
 
         for (Score score : donnees.getScores()) {
+
             gestionScores.ajouterScore(score);
         }
     }
@@ -54,19 +65,22 @@ public class GestionApplication {
     }
 
     public GestionProfils getGestionProfils() {
+
         return gestionProfils;
     }
 
     public GestionScores getGestionScores() {
+
         return gestionScores;
     }
-    
-    
+
     public FenetrePrincipale getFenetre() {
+
         return fenetre;
     }
 
     public void setFenetre(FenetrePrincipale fenetre) {
+
         this.fenetre = fenetre;
     }
 }

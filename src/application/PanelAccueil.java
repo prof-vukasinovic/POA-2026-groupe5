@@ -39,17 +39,29 @@ public class PanelAccueil extends JPanel {
         // Centrer les boutons
         JPanel centre = new JPanel(new GridBagLayout());
 
+        // MODIFICATION : passage de 4 à 5 boutons
         JPanel boutons = new JPanel(
-                new GridLayout(4, 1, 15, 15));
+                new GridLayout(5, 1, 15, 15));
 
-        // Création des boutons
-        JButton resultats = new JButton("Voir mes résultats");
+        // AJOUT : bouton permettant de commencer un QCM
+        JButton commencerQCM =
+                new JButton("Commencer un QCM");
 
-        JButton deconnexion = new JButton("Se déconnecter");
+        // Boutons existants
+        JButton resultats =
+                new JButton("Voir mes résultats");
 
-        JButton supprimer = new JButton("Supprimer mon profil");
+        JButton deconnexion =
+                new JButton("Se déconnecter");
 
-        JButton quitter = new JButton("Quitter");
+        JButton supprimer =
+                new JButton("Supprimer mon profil");
+
+        JButton quitter =
+                new JButton("Quitter");
+
+        // AJOUT : placer le bouton QCM dans le menu
+        boutons.add(commencerQCM);
 
         boutons.add(resultats);
         boutons.add(deconnexion);
@@ -59,6 +71,13 @@ public class PanelAccueil extends JPanel {
         centre.add(boutons);
 
         add(centre, BorderLayout.CENTER);
+
+        // AJOUT : démarrer un QCM lorsque le bouton est cliqué
+        commencerQCM.addActionListener(e ->
+
+                application.getFenetre()
+                        .demarrerQCM()
+        );
 
         // Voir les résultats
         resultats.addActionListener(e ->
@@ -78,7 +97,8 @@ public class PanelAccueil extends JPanel {
         });
 
         // Suppression du profil
-        supprimer.addActionListener(e -> supprimerProfil());
+        supprimer.addActionListener(
+                e -> supprimerProfil());
 
         // Quitter l'application
         quitter.addActionListener(e -> {

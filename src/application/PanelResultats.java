@@ -44,17 +44,16 @@ public class PanelResultats extends JPanel {
 
         add(informations, BorderLayout.CENTER);
 
-        JButton actualiser = new JButton("Actualiser");
         JButton retour = new JButton("Retour à l'accueil");
 
         JPanel boutons = new JPanel();
 
-        boutons.add(actualiser);
+
         boutons.add(retour);
 
         add(boutons, BorderLayout.SOUTH);
 
-        actualiser.addActionListener(e -> afficherResultats());
+
 
         retour.addActionListener(e ->
                 application.getFenetre().afficherEcran("accueil"));
