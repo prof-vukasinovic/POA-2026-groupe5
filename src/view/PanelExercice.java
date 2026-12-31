@@ -20,6 +20,7 @@ public abstract class PanelExercice extends JPanel {
     private final JTextArea enonce = new JTextArea();
     protected final JTextArea zoneCode = new JTextArea();
     private final JTextArea message = new JTextArea(7, 0);
+    private final JButton indice = new JButton("Indice");
     private final JButton valider = new JButton("Valider");
     private final JButton suivant = new JButton("Exercice suivant");
 
@@ -39,6 +40,7 @@ public abstract class PanelExercice extends JPanel {
         add(new JScrollPane(zoneCode), BorderLayout.CENTER);
 
         JPanel boutons = new JPanel();
+        boutons.add(indice);
         boutons.add(valider);
         boutons.add(suivant);
 
@@ -51,10 +53,8 @@ public abstract class PanelExercice extends JPanel {
         activerBoutons(false, false);
     }
 
-    /** La zone sous le code : les champs des trous, ou une simple consigne. */
     protected abstract JPanel creerZoneReponse();
 
-    /** Ce que l'utilisateur a écrit. */
     public abstract List<String> getReponses();
 
     public void afficherExercice(String titre, String texte, String code) {
@@ -76,6 +76,7 @@ public abstract class PanelExercice extends JPanel {
     }
 
     private void activerBoutons(boolean peutValider, boolean peutContinuer) {
+        indice.setEnabled(peutValider);
         valider.setEnabled(peutValider);
         suivant.setEnabled(peutContinuer);
     }
@@ -85,6 +86,10 @@ public abstract class PanelExercice extends JPanel {
         zone.setLineWrap(true);
         zone.setWrapStyleWord(true);
         zone.setBackground(getBackground());
+    }
+
+    public void ajouterEcouteurIndice(ActionListener ecouteur) {
+        indice.addActionListener(ecouteur);
     }
 
     public void ajouterEcouteurValider(ActionListener ecouteur) {

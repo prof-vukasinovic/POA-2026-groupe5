@@ -19,6 +19,7 @@ public class ControleurExercices {
         this.vue = vue;
         this.ecouteur = ecouteur;
 
+        vue.ajouterEcouteurIndice(e -> afficherIndice());
         vue.ajouterEcouteurValider(e -> validerReponse());
         vue.ajouterEcouteurSuivant(e -> exerciceSuivant());
 
@@ -36,6 +37,10 @@ public class ControleurExercices {
         vue.afficherExercice(titre, exercice.getEnonce(), exercice.getCode());
     }
 
+    private void afficherIndice() {
+        vue.afficherMessage("Indice : " + exercices.get(position).getIndice());
+    }
+
     private void validerReponse() {
         List<String> reponses = vue.getReponses();
         if (VerificateurReponse.contientVide(reponses)) {
@@ -47,6 +52,8 @@ public class ControleurExercices {
         ResultatExercice resultat = VerificateurReponse.verifier(exercice, reponses);
 
         String message = resultat.isReussi() ? "Bonne réponse !" : "Mauvaise réponse.";
+        message += "\nSolution :\n" + String.join("\n", exercice.getReponsesAttendues());
+        message += "\nExplication : " + exercice.getExplication();
 
         boolean resteDesExercices = position < exercices.size() - 1;
         if (!resteDesExercices) {
