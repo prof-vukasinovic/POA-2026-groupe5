@@ -1,0 +1,62 @@
+[
+  {
+    "id": "corr-001",
+    "niveau": 1,
+    "notion": "print",
+    "enonce": "Il manque quelque chose dans cette instruction.",
+    "code": "System.out.println(\"Bonjour\")",
+    "codeCorrige": "System.out.println(\"Bonjour\");",
+    "indice": "Regarde la fin de la ligne.",
+    "explication": "Une instruction se termine par un point-virgule."
+  },
+  {
+    "id": "corr-002",
+    "niveau": 1,
+    "notion": "print",
+    "enonce": "Corrige l'erreur dans cette instruction d'affichage.",
+    "code": "system.out.println(\"Salut\");",
+    "codeCorrige": "System.out.println(\"Salut\");",
+    "indice": "Regarde la première lettre.",
+    "explication": "System est une classe : son nom commence par une majuscule."
+  },
+  {
+    "id": "corr-003",
+    "niveau": 2,
+    "notion": "int / variables",
+    "enonce": "Corrige le type de la variable.",
+    "code": "string nom = \"Ali\";",
+    "codeCorrige": "String nom = \"Ali\";",
+    "indice": "Regarde la première lettre du type.",
+    "explication": "String est une classe : son nom commence par une majuscule."
+  },
+  {
+    "id": "corr-004",
+    "niveau": 2,
+    "notion": "int / variables",
+    "enonce": "Corrige le type de la variable, sans changer le nombre.",
+    "code": "int prix = 9.99;",
+    "codeCorrige": "double prix = 9.99;",
+    "indice": "9.99 n'est pas un entier.",
+    "explication": "int stocke seulement des entiers. Pour un nombre à virgule, on utilise double."
+  },
+  {
+    "id": "corr-005",
+    "niveau": 3,
+    "notion": "conditions / boucles",
+    "enonce": "Corrige la condition qui teste si x vaut 5.",
+    "code": "int x = 5;\nif (x = 5) {\n    System.out.println(\"Cinq\");\n}",
+    "codeCorrige": "int x = 5;\nif (x == 5) {\n    System.out.println(\"Cinq\");\n}",
+    "indice": "= et == ne font pas la même chose.",
+    "explication": "= donne une valeur à une variable, == compare deux valeurs."
+  },
+  {
+    "id": "corr-006",
+    "niveau": 3,
+    "notion": "conditions / boucles",
+    "enonce": "Cette boucle doit afficher 0, 1, 2, mais i va dans le mauvais sens. Corrige-la.",
+    "code": "int i = 0;\nwhile (i < 3) {\n    System.out.println(i);\n    i--;\n}",
+    "codeCorrige": "int i = 0;\nwhile (i < 3) {\n    System.out.println(i);\n    i++;\n}",
+    "indice": "Regarde la dernière instruction de la boucle.",
+    "explication": "i++ ajoute 1 à chaque tour. Avec i--, i diminue et reste toujours inférieur à 3."
+  }
+]
