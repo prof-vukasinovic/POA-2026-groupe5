@@ -1,0 +1,79 @@
+[
+  {
+    "id": "trou-001",
+    "niveau": 1,
+    "notion": "print",
+    "enonce": "Complète pour afficher le texte puis passer à la ligne.",
+    "code": "System.out.___(\"Bonjour\");",
+    "reponses": [
+      "println"
+    ],
+    "indice": "print affiche sans passer à la ligne.",
+    "explication": "println affiche le texte puis passe à la ligne."
+  },
+  {
+    "id": "trou-002",
+    "niveau": 1,
+    "notion": "print",
+    "enonce": "Complète le début et la fin de l'instruction.",
+    "code": "___.out.println(\"Salut\")___",
+    "reponses": [
+      "System",
+      ";"
+    ],
+    "indice": "Le premier mot commence par une majuscule.",
+    "explication": "On écrit System avec une majuscule, et une instruction se termine par un point-virgule."
+  },
+  {
+    "id": "trou-003",
+    "niveau": 2,
+    "notion": "int / variables",
+    "enonce": "Complète les types des variables.",
+    "code": "___ age = 20;\n___ nom = \"Ali\";",
+    "reponses": [
+      "int",
+      "String"
+    ],
+    "indice": "Un type pour les entiers, un type pour le texte.",
+    "explication": "int stocke un entier et String stocke un texte."
+  },
+  {
+    "id": "trou-004",
+    "niveau": 2,
+    "notion": "int / variables",
+    "enonce": "Complète pour additionner a et b, puis afficher la somme.",
+    "code": "int a = 5;\nint b = 3;\nint somme = a ___ b;\nSystem.out.println(___);",
+    "reponses": [
+      "+",
+      "somme"
+    ],
+    "indice": "Pour afficher une variable, on écrit son nom sans guillemets.",
+    "explication": "+ additionne les deux entiers. Sans guillemets, println affiche la valeur de somme : 8."
+  },
+  {
+    "id": "trou-005",
+    "niveau": 3,
+    "notion": "conditions / boucles",
+    "enonce": "Complète la condition : on est majeur à partir de 18 ans.",
+    "code": "int age = 18;\nif (age ___ 18) {\n    System.out.println(\"Majeur\");\n} ___ {\n    System.out.println(\"Mineur\");\n}",
+    "reponses": [
+      ">=",
+      "else"
+    ],
+    "indice": "18 ans doit être accepté aussi.",
+    "explication": ">= veut dire supérieur ou égal, donc 18 est inclus. else traite l'autre cas."
+  },
+  {
+    "id": "trou-006",
+    "niveau": 3,
+    "notion": "conditions / boucles",
+    "enonce": "Complète la boucle qui affiche 0, 1, 2, 3, 4.",
+    "code": "___ (int i = 0; i < ___; i++) {\n    System.out.println(i);\n}",
+    "reponses": [
+      "for",
+      "5"
+    ],
+    "indice": "C'est la boucle avec un compteur.",
+    "explication": "i commence à 0 et la boucle continue tant que i < 5, donc il y a 5 tours."
+  }
+]
