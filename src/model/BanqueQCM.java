@@ -33,7 +33,7 @@ public class BanqueQCM {
             throw new IOException("Impossible de lire " + fichier + " : " + e.getMessage(), e);
         }
 
-        if (contenu.startsWith("\uFEFF")) { 
+        if (contenu.startsWith("\uFEFF")) { // BOM ajouté par certains éditeurs Windows
             contenu = contenu.substring(1);
         }
 
@@ -44,6 +44,7 @@ public class BanqueQCM {
         }
     }
 
+    /** Tous les QCM, dans l'ordre des niveaux. */
     public static List<QCM> chargerQuestions() throws IOException {
         List<QCM> questions = new ArrayList<>();
         for (Niveau niveau : chargerNiveaux()) {
