@@ -1,8 +1,6 @@
 package controller;
 
 import java.util.List;
-
-// AJOUT : permet de transmettre les deux valeurs du score
 import java.util.function.BiConsumer;
 
 import model.QCM;
@@ -14,42 +12,46 @@ public class ControleurQCM {
     private final PanelQCM vue;
     private int indiceQuestion = 0;
 
-    // AJOUT : compteur de bonnes réponses
+    // AJOUT : mémoriser le nombre de bonnes réponses
     private int bonnesReponses = 0;
 
-    // AJOUT : empêcher de valider plusieurs fois une réponse
-    private boolean reponseValidee = false;
+    // AJOUT : empêcher de valider plusieurs fois
+    // une même question
+    private boolean questionValidee = false;
 
-    // AJOUT : indiquer si le QCM est terminé
+    // AJOUT : déterminer si le QCM est terminé
     private boolean termine = false;
 
-    // AJOUT : action exécutée à la fin du QCM
-    private final BiConsumer<Integer, Integer> actionFin;
+    // AJOUT : transmettre le résultat final à l'application
+    private final BiConsumer<Integer, Integer> finQCM;
 
-    // MODIFICATION : conserver le constructeur original
-    // pour assurer la compatibilité avec TestInterfaceQCM
+    // MODIFICATION : constructeur conservé pour
+    // la compatibilité avec les anciens tests
     public ControleurQCM(List<QCM> questions, PanelQCM vue) {
 
         this(questions, vue, (bonnes, total) -> {});
     }
 
-    // AJOUT : constructeur permettant de transmettre le score
+    // AJOUT : constructeur permettant de récupérer le score
     public ControleurQCM(
             List<QCM> questions,
             PanelQCM vue,
-            BiConsumer<Integer, Integer> actionFin) {
+            BiConsumer<Integer, Integer> finQCM) {
 
         this.questions = List.copyOf(questions);
         this.vue = vue;
+        this.finQCM = finQCM;
 
-        this.actionFin = actionFin;
+        vue.ajouterEcouteurValider(
+                e -> validerReponse());
 
-        vue.ajouterEcouteurValider(e -> validerReponse());
-        vue.ajouterEcouteurSuivant(e -> questionSuivante());
+        vue.ajouterEcouteurSuivant(
+                e -> questionSuivante());
 
         if (this.questions.isEmpty()) {
 
-            vue.afficherMessage("Aucune question disponible.");
+            vue.afficherMessage(
+                    "Aucune question disponible.");
 
         } else {
 
@@ -60,7 +62,7 @@ public class ControleurQCM {
     private void afficherQuestion() {
 
         // AJOUT : autoriser la validation de la nouvelle question
-        reponseValidee = false;
+        questionValidee = false;
 
         QCM question = questions.get(indiceQuestion);
 
@@ -72,14 +74,14 @@ public class ControleurQCM {
         vue.afficherQuestion(
                 titre,
                 question.getEnonce(),
-                question.getChoix());
+                question.getChoix()
+        );
     }
 
     private void validerReponse() {
 
-        // AJOUT : éviter les validations multiples
-        if (termine || reponseValidee || questions.isEmpty()) {
-
+        // AJOUT : empêcher les validations multiples
+        if (termine || questionValidee || questions.isEmpty()) {
             return;
         }
 
@@ -88,32 +90,26 @@ public class ControleurQCM {
         if (selection == -1) {
 
             vue.afficherMessage(
-                    "Sélectionnez une réponse avant de valider.");
+                "Sélectionnez une réponse avant de valider.");
 
             return;
         }
 
         QCM question = questions.get(indiceQuestion);
 
-        // MODIFICATION : vérifier la réponse et calculer le score
         boolean correcte = question.verifierReponse(selection);
 
-        String message;
+        // AJOUT : comptabilisation du résultat
+        questionValidee = true;
 
         if (correcte) {
-
             bonnesReponses++;
-
-            message = "Bonne réponse !";
-
-        } else {
-
-            message = "Mauvaise réponse.\nBonne réponse : "
-                    + question.getBonneReponse();
         }
 
-        // AJOUT : empêcher une seconde validation
-        reponseValidee = true;
+        String message = correcte
+                ? "Bonne réponse !"
+                : "Mauvaise réponse.\nBonne réponse : "
+                        + question.getBonneReponse();
 
         message += "\n" + question.getExplication();
 
@@ -122,35 +118,37 @@ public class ControleurQCM {
 
         if (!resteDesQuestions) {
 
-            // AJOUT : marquer le QCM comme terminé
+            // AJOUT : récupérer le score final du QCM
             termine = true;
 
             message += "\n\nQCM terminé !";
 
-            // AJOUT : afficher le score final
-            message += "\nScore final : "
+            message += "\nRésultat : "
                     + bonnesReponses
                     + "/" + questions.size();
         }
 
         vue.afficherCorrection(
-                message, resteDesQuestions);
+                message,
+                resteDesQuestions
+        );
 
-        // AJOUT : transmettre le résultat à GestionApplication
-        // par l'intermédiaire de FenetrePrincipale
+        // AJOUT : transmettre le résultat à l'application
         if (termine) {
 
-            actionFin.accept(
+            finQCM.accept(
                     bonnesReponses,
-                    questions.size());
+                    questions.size()
+            );
         }
     }
 
     private void questionSuivante() {
 
-        // MODIFICATION : vérifier que la question a été validée
-        if (!termine
-                && reponseValidee
+        // MODIFICATION : vérifier que la question précédente
+        // a été validée
+        if (questionValidee
+                && !termine
                 && indiceQuestion < questions.size() - 1) {
 
             indiceQuestion++;
@@ -159,21 +157,8 @@ public class ControleurQCM {
         }
     }
 
-    // AJOUT : récupérer le nombre de bonnes réponses
-    public int getBonnesReponses() {
-
-        return bonnesReponses;
-    }
-
-    // AJOUT : récupérer le nombre total de questions
-    public int getNombreQuestions() {
-
-        return questions.size();
-    }
-
-    // AJOUT : vérifier si le QCM est terminé
+    // AJOUT : connaître l'état du QCM
     public boolean estTermine() {
-
         return termine;
     }
 }
